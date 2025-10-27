@@ -1,0 +1,54 @@
+@extends('layouts.guest')
+
+@section('content')
+    <h3 class="mb-3 text-center">Admin Login</h3>
+
+    <!-- Flash messages -->
+    @if(session('status'))
+        <div class="alert alert-info">{{ session('status') }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" name="email"
+                   class="form-control @error('email') is-invalid @enderror"
+                   value="{{ old('email') }}" required autofocus>
+            @error('email')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" name="password"
+                   class="form-control @error('password') is-invalid @enderror"
+                   required>
+            @error('password')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3 form-check">
+            <input type="checkbox" name="remember" class="form-check-input" id="remember">
+            <label class="form-check-label" for="remember">Remember me</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <!-- Extra links -->
+    <div class="mt-3 text-center">
+    
+
+        @if (Route::has('password.email'))
+            <a href="{{ route('password.email') }}" class="d-block">Forget Password? Click Here</a>
+            
+        @endif
+
+      
+        
+    </div>
+@endsection
